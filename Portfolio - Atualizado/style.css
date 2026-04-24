@@ -1,0 +1,551 @@
+:root {
+    --primary: #000000;
+    --secondary: #000000;
+    --bg-dark: #000000;
+    --glass: rgba(0, 0, 0, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Inter', sans-serif;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* REMOVE AZUL PADRÃO */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:visited {
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+*:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+body {
+    font-family: var(--font-main);
+    background: #000;
+    color: white;
+    overflow-x: hidden;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* --- INTRO --- */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+#intro video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.skip-hint {
+    position: absolute;
+    bottom: 30px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.4;
+    cursor: pointer;
+}
+
+#intro.sumir {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- SITE --- */
+#site {
+    display: none;
+}
+
+header {
+    height: 90px; /* 👈 trava altura do header */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.6);
+
+    position: relative;
+    /* 👈 ESSENCIAL */
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+
+.logo img {
+    width: 60px;
+    /* tamanho da figurinha */
+    height: 30px;
+    object-fit: contain;
+}
+
+nav a {
+    margin-left: 25px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+/* --- HERO --- */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, #000 100%),
+        rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+.conteudo-hero {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.nome {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+.sub {
+    font-size: 1.1rem;
+    opacity: 0.6;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 14px 35px;
+    border-radius: 50px;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* --- MARQUEE --- */
+.marquee {
+    overflow: hidden;
+    width: 100%;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+}
+
+.marquee-content {
+    display: flex;
+    animation: scroll 20s linear infinite;
+}
+
+/* AGORA É LINK (BOTÃO) */
+.marquee-content a {
+    margin: 0 20px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: white;
+    opacity: 0.7;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+
+    transition: 0.3s;
+}
+
+/* HOVER BONITO */
+.marquee-content a:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    border-color: white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* PAUSA AO PASSAR O MOUSE */
+.marquee:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- FUNDO A PARTIR DA SOBRE --- */
+.sobre,
+.cards-container,
+.footer {
+    background:
+        radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.95) 100%),
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)),
+        url("img/fundo2.png") no-repeat center/cover;
+}
+
+/* --- SOBRE --- */
+.sobre {
+    padding: 120px 8%;
+    border-top: 1px solid var(--glass-border);
+}
+
+.bloco {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.bloco img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+}
+
+.bloco img:hover {
+    transform: scale(1.05);
+}
+
+.texto p {
+    opacity: 0.7;
+    line-height: 1.8;
+}
+
+/* --- CARDS --- */
+.cards-container {
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.conteudo {
+    max-height: 0;
+    overflow: auto;
+    transition: 0.5s;
+    opacity: 0;
+}
+
+.card.ativo .conteudo {
+    max-height: 300px;
+    opacity: 0.7;
+    padding-top: 15px;
+}
+
+/* --- FOOTER --- */
+.footer {
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- ANIMAÇÃO --- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PLAYER CENTRAL */
+.spotify-player {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.75);
+    transform-origin: center;
+}
+
+/* PLAYER */
+.spotify-player iframe {
+    width: 380px;
+    /* 👈 mais longo */
+    height: 80px;
+    border-radius: 12px;
+}
+
+/* EVITA SOBREPOR NO MOBILE */
+@media (max-width: 768px) {
+    .spotify-player {
+        display: none;
+        /* 👈 ESCONDE NO CELULAR (melhor UX) */
+    }
+}
+
+/* GALERIA */
+.galeria {
+    padding: 140px 8% 60px; /* espaço pro header */
+    min-height: 100vh;
+}
+
+.titulo-galeria {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+/* GRID */
+.grid-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* IMAGENS */
+.grid-fotos img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+/* HOVER BONITO */
+.grid-fotos img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* =========================
+   SEÇÃO GERAL
+========================= */
+.secao-extra {
+    max-width: 1100px;
+    margin: 100px auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+/* =========================
+   BASE DOS CARDS
+========================= */
+.secao-extra > div {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+
+    padding: 25px;
+    border-radius: 20px;
+
+    transition: 0.3s;
+}
+
+.secao-extra > div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   CURRÍCULO
+========================= */
+.card-curriculo h2 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.img-curriculo img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.img-curriculo img:hover {
+    transform: scale(1.03);
+}
+
+.btn-curriculo {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    padding: 10px;
+
+    border-radius: 10px;
+    border: 1px solid white;
+
+    transition: 0.3s;
+}
+
+.btn-curriculo:hover {
+    background: white;
+    color: black;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.card-skills h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.skills-grid span {
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+
+    transition: 0.3s;
+}
+
+.skills-grid span:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+}
+
+/* =========================
+   PORTFÓLIOS
+========================= */
+.card-portfolios h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.grid-portfolios {
+    display: grid;
+    gap: 10px;
+}
+
+.grid-portfolios a {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.grid-portfolios img {
+    width: 100%;
+    transition: 0.3s;
+}
+
+.grid-portfolios a:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 900px) {
+    .secao-extra {
+        grid-template-columns: 1fr;
+    }
+}
