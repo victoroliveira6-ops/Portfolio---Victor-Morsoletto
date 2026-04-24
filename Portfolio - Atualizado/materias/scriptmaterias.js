@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // ==========================
 // HEADER SCROLL
 // ==========================
@@ -87,3 +88,13 @@ if (headerAccordion && accordion) {
         accordion.classList.toggle("ativo");
     });
 }
+=======
+document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".accordion-header");
+    const accordion = document.querySelector(".accordion");
+
+    header.addEventListener("click", () => {
+        accordion.classList.toggle("ativo");
+    });
+});
+>>>>>>> fa1f25a32ac913ecb0d46c3ea13734c43bd9143d
